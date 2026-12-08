@@ -19,7 +19,7 @@
       "description": "renovate: datasource=pypi depName=ruff"
     },
     "TY_VERSION": {
-      "default": "1.2.0",
+      "default": "1.3.0",
       "description": "renovate: datasource=pypi depName=ty"
     }
   },
