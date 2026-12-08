@@ -21,7 +21,7 @@
       "description": "renovate: datasource=pypi depName=PyYAML"
     },
     "HELM_VERSION": {
-      "default": "4.3.2",
+      "default": "4.3.3",
       "description": "renovate: datasource=docker depName=alpine/helm"
     }
   },
