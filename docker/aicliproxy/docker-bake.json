@@ -1,0 +1,46 @@
+{
+  "variable": {
+    "REGISTRY": { "default": "ghcr.io" },
+    "REPOSITORY_PREFIX": { "default": "riftonix/container-images" },
+    "CLIPROXYAPI_VERSION": {
+      "default": "v8.1.8",
+      "description": "renovate: datasource=docker depName=eceasy/cli-proxy-api versioning=semver"
+    },
+    "AGY_VERSION": {
+      "default": "1.5.27",
+      "description": "renovate: datasource=github-releases depName=google-antigravity/antigravity-cli versioning=semver"
+    },
+    "CLIPROXY_ANTIGRAVITY_VERSION": {
+      "default": "0.12.0",
+      "description": "renovate: datasource=github-releases depName=adeebahmad01/cliproxy-antigravity versioning=semver extractVersion=^v(?<version>[0-9.]+)$"
+    },
+    "PII_FILTER_VERSION": {
+      "default": "0.4.0",
+      "description": "renovate: datasource=github-releases depName=helixnebulatech/cpa-plugin-pii-filter versioning=semver extractVersion=^v(?<version>[0-9.]+)$"
+    }
+  },
+  "target": {
+    "aicliproxy": {
+      "context": "docker/aicliproxy",
+      "dockerfile": "Dockerfile",
+      "args": {
+        "CLIPROXYAPI_VERSION": "${CLIPROXYAPI_VERSION}",
+        "AGY_VERSION": "${AGY_VERSION}",
+        "CLIPROXY_ANTIGRAVITY_VERSION": "${CLIPROXY_ANTIGRAVITY_VERSION}",
+        "PII_FILTER_VERSION": "${PII_FILTER_VERSION}"
+      },
+      "tags": ["${REGISTRY}/${REPOSITORY_PREFIX}/aicliproxy:${CLIPROXYAPI_VERSION}"],
+      "labels": {
+        "org.opencontainers.image.title": "aicliproxy",
+        "org.opencontainers.image.description": "CLIProxyAPI with Antigravity CLI and the PII Filter and Antigravity provider plugins",
+        "org.opencontainers.image.version": "${CLIPROXYAPI_VERSION}",
+        "org.opencontainers.image.source": "https://github.com/riftonix/container-images",
+        "org.opencontainers.image.base.name": "docker.io/eceasy/cli-proxy-api:${CLIPROXYAPI_VERSION}",
+        "io.riftonix.container-images.agy.version": "${AGY_VERSION}",
+        "io.riftonix.container-images.cliproxy-antigravity.version": "${CLIPROXY_ANTIGRAVITY_VERSION}",
+        "io.riftonix.container-images.pii-filter.version": "${PII_FILTER_VERSION}"
+      },
+      "platforms": ["linux/amd64", "linux/arm64"]
+    }
+  }
+}
