@@ -5,7 +5,7 @@ FROM ghcr.io/updatecli/updatecli:v${UPDATECLI_VERSION} AS updatecli
 
 FROM docker.io/alpine/helm:${HELM_VERSION} AS helm
 
-FROM docker.io/nikolaik/python-nodejs:python3.14-nodejs26@sha256:6ef2a02c8f8777e6a6488ded0d2338b9fc6b43c99f9a8e9a3c1aecdc5aa81c24
+FROM docker.io/nikolaik/python-nodejs:python3.14-nodejs26@sha256:5674f96c29b35b6dba2229f6255375c285692cc6874bf276feda0fea417aa2ad
 
 ARG PYTHON_VERSION
 ARG NODE_VERSION
