@@ -3,7 +3,7 @@
     "REGISTRY": { "default": "ghcr.io" },
     "REPOSITORY_PREFIX": { "default": "riftonix/container-images" },
     "CLIPROXYAPI_VERSION": {
-      "default": "v8.1.21",
+      "default": "v8.1.23",
       "description": "renovate: datasource=docker depName=eceasy/cli-proxy-api versioning=semver"
     },
     "AGY_VERSION": {
