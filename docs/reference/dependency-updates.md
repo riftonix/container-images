@@ -9,7 +9,7 @@ update scope.
 | Location | Dependency category | Renovate manager |
 | --- | --- | --- |
 | `.github/workflows/*.yaml` `uses:` references | GitHub Actions | Built-in `github-actions` manager |
-| `.github/workflows/*.yaml` `DAGGER_VERSION` | Dagger CLI | Regex manager backed by the Manjaro stable extra mirror |
+| `.github/workflows/*.yaml` `DAGGER_VERSION` | Dagger CLI | Regex manager backed by GitHub releases (`dagger/dagger`) |
 | `Makefile` daggerverse refs | Released Dagger modules and scenarios | Regex manager backed by GitHub tags |
 | `docker/**/docker-bake.json` annotated variables | Image-specific dependencies | Regex manager using `description` metadata |
 | `docker/**/Dockerfile` literal `FROM` references with a digest | Base image digests | Built-in `dockerfile` manager |

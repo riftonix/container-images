@@ -11,15 +11,15 @@
       "description": "CryptoPro CSP package version installed at container start from the authenticated cryptopro.ru repository"
     },
     "NGATE_VERSION": {
-      "default": "1.0.30-215-g7d7fc57",
+      "default": "1.0.30-216-ga0bf5be",
       "description": "CryptoPro NGate cprongate-tun and cprongate-console package version extracted into the image at build time"
     },
     "NGATE_TUN_SHA256": {
-      "default": "196fe88cfecba0f130add520247bc96a1ac2740195600e4342e0bff1ca9d8e86",
+      "default": "f8467d31abc6c83f986c99f8df5a778221a551b41e412658178daac8d23ad134",
       "description": "SHA256 of the cprongate-tun amd64 package for NGATE_VERSION"
     },
     "NGATE_CONSOLE_SHA256": {
-      "default": "ae4b53902903d5604685258defb073363f63b631d8020e0c3090bd150f646497",
+      "default": "2d115158e4a2f7b150d401f302477eb0314335dc027a088035e0ee74eb964940",
       "description": "SHA256 of the cprongate-console amd64 package for NGATE_VERSION"
     }
   },

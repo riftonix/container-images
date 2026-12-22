@@ -11,7 +11,7 @@ permissions:
   packages: write
 
 env:
-  DAGGER_VERSION: 0.21.11
+  DAGGER_VERSION: 1.0.0
 
 jobs:
   prepare-targets:
