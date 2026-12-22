@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 env:
-  DAGGER_VERSION: 0.21.11
+  DAGGER_VERSION: 0.21.12
 
 jobs:
   prepare-targets:
