@@ -39,7 +39,7 @@ check-image-component:
 	fi
 
 changed-components:
-	@$(DAGGER_ENV) dagger -m $(GIT_MODULE) call --progress=plain --json --source=. \
+	@$(DAGGER_ENV) dagger api call --progress=plain --json -m $(GIT_MODULE) --source=. \
 		get-changed-components \
 		--base-ref='$(BASE_REF)' \
 		--head-ref='$(HEAD_REF)' \
@@ -47,7 +47,7 @@ changed-components:
 		$(foreach path,$(SHARED_PATHS),--shared-paths='$(path)')
 
 verify: check-image-component
-	$(DAGGER_ENV) dagger -m $(CONTAINER_IMAGES_SCENARIO) call --progress=plain verify-bake-target \
+	$(DAGGER_ENV) dagger api call --progress=plain -m $(CONTAINER_IMAGES_SCENARIO) verify-bake-target \
 		--source=. \
 		--bake-path='$(SELECTED_COMPONENT)/docker-bake.json'
 
@@ -67,12 +67,12 @@ check-publish-input:
 
 publish: check-image-component check-publish-input
 	set -e
-	tag=$$($(DAGGER_ENV) dagger -m $(CONTAINER_IMAGES_SCENARIO) call --progress=plain \
+	tag=$$($(DAGGER_ENV) dagger api call --progress=plain -m $(CONTAINER_IMAGES_SCENARIO) \
 		get-bake-release-tag \
 			--source=. \
 			--bake-path='$(SELECTED_COMPONENT)/docker-bake.json' \
 			--component-path='$(SELECTED_COMPONENT)')
-	exists=$$($(DAGGER_ENV) dagger -m $(GIT_MODULE) call --progress=plain --source=. \
+	exists=$$($(DAGGER_ENV) dagger api call --progress=plain -m $(GIT_MODULE) --source=. \
 		with-https-token-auth \
 			--host='$(GIT_HOST)' \
 			--username='$(GIT_USERNAME)' \
@@ -83,7 +83,7 @@ publish: check-image-component check-publish-input
 		printf 'Release tag %s already exists, skipping publication\n' "$$tag"
 		exit 0
 	fi
-	$(DAGGER_ENV) dagger -m $(CONTAINER_IMAGES_SCENARIO) call --progress=plain \
+	$(DAGGER_ENV) dagger api call --progress=plain -m $(CONTAINER_IMAGES_SCENARIO) \
 		with-registry-auth \
 			--address='$(REGISTRY_ADDRESS)' \
 			--username='$(REGISTRY_USERNAME)' \
@@ -91,7 +91,7 @@ publish: check-image-component check-publish-input
 		publish-bake-target \
 			--source=. \
 			--bake-path='$(SELECTED_COMPONENT)/docker-bake.json'
-	$(DAGGER_ENV) dagger -m $(GIT_MODULE) call --progress=plain --source=. \
+	$(DAGGER_ENV) dagger api call --progress=plain -m $(GIT_MODULE) --source=. \
 		with-https-token-auth \
 			--host='$(GIT_HOST)' \
 			--username='$(GIT_USERNAME)' \
@@ -99,7 +99,7 @@ publish: check-image-component check-publish-input
 		ensure-pushed-tag --tag="$$tag"
 
 publish-dry-run: check-image-component
-	$(DAGGER_ENV) dagger -m $(CONTAINER_IMAGES_SCENARIO) call --progress=plain publish-bake-target \
+	$(DAGGER_ENV) dagger api call --progress=plain -m $(CONTAINER_IMAGES_SCENARIO) publish-bake-target \
 		--source=. \
 		--bake-path='$(SELECTED_COMPONENT)/docker-bake.json' \
 		--publish-dry-run=true
